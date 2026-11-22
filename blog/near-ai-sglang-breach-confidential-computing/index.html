@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEAR AI's Breach: What Confidential Computing Doesn't Cover — BriefcaseGo</title>
+<link rel="icon" type="image/png" sizes="64x64" href="../../assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<meta name="description" content="A flaw in the SGLang inference engine let an attacker inside NEAR AI's confidential-computing servers. The Domain 3 lesson: a TEE protects the boundary, not the code inside it.">
+<link rel="canonical" href="https://briefcasego.com/blog/near-ai-sglang-breach-confidential-computing/">
+<link rel="alternate" type="application/rss+xml" title="BriefcaseGo Insights" href="/feed.xml">
+<meta property="og:title" content="NEAR AI's Breach: What Confidential Computing Doesn't Cover">
+<meta property="og:description" content="A flaw in the SGLang inference engine let an attacker inside NEAR AI's confidential-computing servers. The Domain 3 lesson: a TEE protects the boundary, not the code inside it.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://briefcasego.com/blog/near-ai-sglang-breach-confidential-computing/">
+<meta property="og:site_name" content="BriefcaseGo">
+<meta property="og:image" content="https://briefcasego.com/assets/img/og/near-ai-sglang-breach-confidential-computing.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-11-22">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=DM+Sans:wght@900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "NEAR AI's Breach: What Confidential Computing Doesn't Cover",
+  "description": "A flaw in the SGLang inference engine let an attacker inside NEAR AI's confidential-computing servers. The Domain 3 lesson: a TEE protects the boundary, not the code inside it.",
+  "datePublished": "2026-11-22",
+  "dateModified": "2026-11-22",
+  "author": { "@type": "Organization", "name": "BriefcaseGo" },
+  "publisher": { "@type": "Organization", "name": "BriefcaseGo" }
+}
+</script>
+</head>
+<body>
+
+<!-- NAV — copy exactly, do not edit -->
+<nav>
+  <a href="/" class="nav-logo">
+    <img src="../../assets/img/briefcasego-lockup-horizontal.svg" alt="BriefcaseGo" class="nav-logo-lockup">
+  </a>
+  <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/apps/aaism/">AI Security Management Prep</a>
+    <a href="/blog/" class="active">Insights</a>
+    <a href="/about/">About</a>
+  </div>
+</nav>
+
+<!-- ARTICLE HERO -->
+<div class="article-hero">
+  <div class="article-eyebrow">Domain 3 — AI Technologies &amp; Controls</div>
+  <h1 class="article-h1">NEAR AI's Breach: What Confidential Computing Doesn't Cover</h1>
+  <div class="article-meta">November 2026 · 5 min read</div>
+</div>
+
+<div class="article-body">
+
+<p>Confidential computing is often sold as the answer to one of the hardest questions in AI security: how can you send sensitive prompts to a model you don't host without trusting whoever runs the hardware? NEAR AI built its private inference service on that idea. This month an attacker got onto one of its inference servers anyway, without breaking the enclave at all. They came in through the inference software running inside it.</p>
+
+<h2>What Happened</h2>
+<p>On November 9, NEAR AI published <a href="https://near.ai/blog/security-incident-report-sglang-vulnerability">its own incident report</a>. An attacker exploited a remote code execution flaw in SGLang, the open-source engine that serves models on NEAR AI's servers. That gave them code execution on one inference server, and from there they moved into other internal systems. NEAR AI has not said which SGLang flaw was used.</p>
+<p>By the company's account, the attacker downloaded account details (email, name and, for some accounts, plan and balance) for roughly 100 users from a system behind a deprecated chat feature. They also reached 18 agents on a legacy deployment that ran outside the trusted execution environment (TEE), retrieving their chat history, settings and logs. API keys belonging to two cloud customers had been written to logs, and NEAR AI revoked them. Requests passing through the compromised server on November 8, including ones sent in confidential mode, could have been seen. NEAR AI says it found no indication that they were, or that stored conversations or uploaded files were accessed.</p>
+<p>The company's response followed a familiar sequence. It revoked all sessions and admin credentials, replaced agent tokens, took the affected chat product offline, patched SGLang across its inference fleet, rotated the remaining credentials and reported the flaw to the SGLang maintainers. NEAR AI also said plainly what its TEE covers. Confidential computing keeps data away from the operator and the host machine. It does nothing about a vulnerability in the software running inside the protected environment.</p>
+<p>The Cloud Security Alliance's <a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-confidential-ai-inference-tee-limits-20261/">research note on the incident</a> adds context. A July CERT/CC vulnerability note described several SGLang flaws, including unauthenticated remote code execution, with no patched release available at the time. CSA is careful to say that no public source has tied NEAR AI's breach to any of those specific flaws.</p>
+
+<div class="callout reveal"><strong>Why this matters for AAISM™:</strong> Domain 3 of ISACA's published AAISM™ exam outline covers AI system architecture and the technical controls that protect models and data. This incident is a clean example of a control boundary drawn in the wrong place: the enclave was treated as the trust boundary, but the inference engine sat inside it. It also crosses into Domain 2, since anyone buying "confidential" AI inference from a vendor needs to know what that claim actually covers.</div>
+
+<h2>Four Control Lessons</h2>
+<ul>
+  <li><strong>The inference engine is part of what you trust</strong>: a TEE protects data from the people and systems outside it. Anything running inside, such as the serving framework, its dependencies and its admin endpoints, is part of the trusted computing base. If that code is exploitable, the enclave protects the attacker's session as well as the user's data. Patch, harden and review inference software with the same care as the enclave.</li>
+  <li><strong>Legacy deployments sit outside the boundary you advertise</strong>: the 18 agents reached here ran on an older deployment outside the TEE. Product claims usually describe the newest architecture, while incidents tend to happen in older systems that are still running. Keep a current map of which services sit inside the protected boundary and which don't.</li>
+  <li><strong>Secrets in logs extend the blast radius</strong>: the customer API keys were exposed because they had been logged, not because the attacker broke anything to get them. Keep keys and prompts out of logs, and treat log stores as sensitive data.</li>
+  <li><strong>Least privilege applies to the serving process</strong>: one compromised inference node became a route into internal systems. CSA's recommendations include running the engine as a sandboxed, low-privilege process, removing admin and weight-update endpoints the service doesn't need, and giving each node only the credentials its job requires.</li>
+</ul>
+
+<h2>Questions to Ask a Confidential AI Vendor</h2>
+<p>For a security manager, most of the value here is in vendor due diligence. If a provider markets confidential or private inference, ask:</p>
+<ul>
+  <li><strong>Which products and features actually run inside the TEE</strong>, and which (logging, agents, older tiers) don't?</li>
+  <li><strong>Which inference engine and version are used</strong>, and how quickly are advisories for it patched?</li>
+  <li><strong>What does attestation actually check?</strong> CSA notes that AMD published two SEV-SNP advisories on November 10, one of them affecting attestation reports, with some platform firmware fixes still pending. Ask the provider to show the firmware and software versions that attestation enforces.</li>
+  <li><strong>What gets logged</strong>, and could a customer credential or prompt end up there?</li>
+</ul>
+
+<div class="inline-cta reveal">
+  <p>Want to go deeper on how this domain is tested on the AAISM™ exam? The AI Security Management Prep App covers it across 307 practice questions, fully offline — free to download on Google Play.</p>
+  <a class="btn-primary" href="/apps/aaism/">Explore the App</a>
+</div>
+
+<h2>Related Reading</h2>
+<p>For the full exam breakdown, see the <a href="/blog/aaism-certification-study-guide/">AAISM™ Certification Study Guide</a>. For another case of a vendor's internal weakness spreading to its customers, see <a href="/blog/vercel-context-ai-vendor-risk/">The Vercel Breach: An AI Vendor Risk Case Study</a> and <a href="/blog/irregular-ai-testing-vendor-breaches/">One Vendor, Three AI Breaches</a>. On mapping AI-specific vulnerabilities to controls, see <a href="/blog/owasp-llm-top-10-for-security-managers/">OWASP LLM Top 10, Explained for Security Managers</a>.</p>
+
+<div class="newsletter">
+  <p class="newsletter-title">Get each week's post by email</p>
+  <p class="newsletter-sub">One short email a week: the key takeaway from the latest post, with a link to read the full analysis. Unsubscribe anytime.</p>
+  <form class="newsletter-form" action="https://buttondown.com/api/emails/embed-subscribe/briefcasego" method="post" target="_blank">
+    <label class="nl-label" for="nl-email">Email address</label>
+    <input type="email" name="email" id="nl-email" placeholder="you@example.com" autocomplete="email" required>
+    <input type="hidden" name="embed" value="1">
+    <button type="submit" class="btn btn-primary">Subscribe</button>
+  </form>
+  <p class="newsletter-fine">Your email address is held by Buttondown, our newsletter provider. It is never sold or shared. You'll get a confirmation email first. <a href="/privacy/">Privacy policy</a>.</p>
+</div>
+
+<h2>Sources</h2>
+<p class="sources-list reveal">
+  NEAR AI — <a href="https://near.ai/blog/security-incident-report-sglang-vulnerability">Security incident report: SGLang vulnerability</a><br>
+  Cloud Security Alliance — <a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-confidential-ai-inference-tee-limits-20261/">Confidential AI under pressure: SGLang RCE and SEV-SNP attacks</a>
+</p>
+
+</div>
+
+<div class="divider"></div>
+
+<!-- FOOTER — copy exactly, do not edit -->
+<footer>
+  <div class="footer-links">
+    <a href="/">Home</a>
+    <a href="/apps/aaism/">AI Security Management Prep</a>
+    <a href="/blog/">Insights</a>
+    <a href="/about/">About</a>
+    <a href="/privacy/">Privacy</a>
+  </div>
+  <p>A <strong>BriefcaseGo</strong> product — Knowledge on the go, no briefcase required.</p>
+  <p class="footer-disclaimer">BriefcaseGo is an independent publisher of study and learning tools and is not affiliated with, sponsored by, or endorsed by ISACA or any certification body referenced on this site. AAISM™ is a trademark of ISACA. Incident details reflect public reporting as of November 22, 2026 and may have changed.</p>
+  <p class="footer-copy">Copyright © 2026 BriefcaseGo</p>
+</footer>
+
+<!-- SCRIPT — copy exactly, do not edit. Handles the mobile nav toggle, the
+     .reveal scroll-in animation, and opening external source links in a
+     new tab (internal BriefcaseGo links stay same-tab). -->
+<script>
+  document.querySelectorAll('.nav-toggle').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var open = btn.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      document.querySelector('.nav-links').classList.toggle('open', open);
+    });
+  });
+
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting){
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(function(el){ observer.observe(el); });
+
+  document.querySelectorAll('.article-body a[href^="http"]').forEach(function(a){
+    if (a.hostname !== window.location.hostname) {
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+    }
+  });
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "12acd0f360f14e9c95101748b0fb8edc"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
