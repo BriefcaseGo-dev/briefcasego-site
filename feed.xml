@@ -6,7 +6,15 @@
     <atom:link href="https://briefcasego.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Weekly AI governance, risk and security analysis for AAISM™ candidates.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 22 Nov 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>California's AI Shutdown Plan: Who Can Pull the Plug?</title>
+      <link>https://briefcasego.com/blog/california-ai-shutdown-risk-containment-protocol/</link>
+      <guid isPermaLink="true">https://briefcasego.com/blog/california-ai-shutdown-risk-containment-protocol/</guid>
+      <pubDate>Sun, 29 Nov 2026 12:00:00 +0000</pubDate>
+      <category>Domain 1 — AI Governance &amp; Program Management</category>
+      <description>A new California report proposes state-ordered AI shutdowns, 48-hour incident reporting and a tested Risk Containment Protocol. The Domain 1 lesson: name who can stop an AI system, and prove it.</description>
+    </item>
     <item>
       <title>NEAR AI's Breach: What Confidential Computing Doesn't Cover</title>
       <link>https://briefcasego.com/blog/near-ai-sglang-breach-confidential-computing/</link>
