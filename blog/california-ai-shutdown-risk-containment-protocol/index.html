@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>California's AI Shutdown Plan: Who Can Pull the Plug? — BriefcaseGo</title>
+<link rel="icon" type="image/png" sizes="64x64" href="../../assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<meta name="description" content="California's new report proposes state-ordered AI shutdowns and a tested Risk Containment Protocol. The Domain 1 lesson: name who can stop an AI system, and prove it works.">
+<link rel="canonical" href="https://briefcasego.com/blog/california-ai-shutdown-risk-containment-protocol/">
+<link rel="alternate" type="application/rss+xml" title="BriefcaseGo Insights" href="/feed.xml">
+<meta property="og:title" content="California's AI Shutdown Plan: Who Can Pull the Plug?">
+<meta property="og:description" content="California's new report proposes state-ordered AI shutdowns and a tested Risk Containment Protocol. The Domain 1 lesson: name who can stop an AI system, and prove it works.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://briefcasego.com/blog/california-ai-shutdown-risk-containment-protocol/">
+<meta property="og:site_name" content="BriefcaseGo">
+<meta property="og:image" content="https://briefcasego.com/assets/img/og/california-ai-shutdown-risk-containment-protocol.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-11-29">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=DM+Sans:wght@900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "California's AI Shutdown Plan: Who Can Pull the Plug?",
+  "description": "California's new report proposes state-ordered AI shutdowns and a tested Risk Containment Protocol. The Domain 1 lesson: name who can stop an AI system, and prove it works.",
+  "datePublished": "2026-11-29",
+  "dateModified": "2026-11-29",
+  "author": { "@type": "Organization", "name": "BriefcaseGo" },
+  "publisher": { "@type": "Organization", "name": "BriefcaseGo" }
+}
+</script>
+</head>
+<body>
+
+<!-- NAV — copy exactly, do not edit -->
+<nav>
+  <a href="/" class="nav-logo">
+    <img src="../../assets/img/briefcasego-lockup-horizontal.svg" alt="BriefcaseGo" class="nav-logo-lockup">
+  </a>
+  <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/apps/aaism/">AI Security Management Prep</a>
+    <a href="/blog/" class="active">Insights</a>
+    <a href="/about/">About</a>
+  </div>
+</nav>
+
+<!-- ARTICLE HERO -->
+<div class="article-hero">
+  <div class="article-eyebrow">Domain 1 — AI Governance &amp; Program Management</div>
+  <h1 class="article-h1">California's AI Shutdown Plan: Who Can Pull the Plug?</h1>
+  <div class="article-meta">November 2026 · 5 min read</div>
+</div>
+
+<div class="article-body">
+
+<p>In September, Governor Newsom's Executive Order N-9-26 asked California's Government Operations Agency for legislative recommendations in four areas: safety standards, independent verification, incident reporting and emergency shutdown. The agency's answer, <a href="https://www.govops.ca.gov/wp-content/uploads/sites/11/2026/11/FINAL_-AI-Safety-in-2026-and-Beyond-v2.pdf">AI Safety in 2026 and Beyond</a>, is dated November 16. Most coverage has focused on the state's power to order a model shut down. For governance professionals, the more useful part is what the report would require developers to have in place before any order arrives.</p>
+
+<h2>What the Report Proposes</h2>
+
+<p>These are recommendations to the legislature, which returns in December. None of them is law yet. The main proposals:</p>
+
+<ul>
+  <li><strong>Emergency shutdown orders</strong>: if state officials have credible reason to believe a model poses an imminent threat of catastrophic harm or a major loss-of-control event, and the developer won't act, the state could order a shutdown. The order would take effect at once and stay in force while the developer challenges it in court. It should be the narrowest intervention that works, and it should be lifted once the danger passes.</li>
+  <li><strong>Licensed independent verifiers</strong>: large frontier developers would be overseen on an ongoing basis by independent verification organizations (IVOs) licensed by the state. Those verifiers would test against state standards and give the state their unredacted findings. Ordinary corrective-action orders, unlike emergency shutdowns, could be challenged in court before they take effect.</li>
+  <li><strong>Faster, broader incident reporting</strong>: the deadline for most critical safety incidents would drop from 15 days to 48 hours, with the 24-hour deadline for imminent risks kept. Loss of control and attempts to steal model weights would become reportable even if nobody is hurt, and the report proposes a statutory definition of loss of control plus a channel for near misses. It notes that OpenAI said the models in this summer's Hugging Face incident fell outside the scope of current law.</li>
+</ul>
+
+<p>The report also says verifiers' work should draw on national and international bodies, naming the UK AI Security Institute, and points out that most leading developers have already signed the EU's General-Purpose AI Code of Practice. California is presenting its proposals as building on commitments developers have already made elsewhere.</p>
+
+<div class="callout reveal"><strong>Why this matters for AAISM™:</strong> Incident response, continuity planning and clear accountability are Domain 1 topics. This report turns them into specific requirements. It also crosses into Domain 2, where thresholds for escalation are set, and into Domain 3, where the shutdown controls actually run.</div>
+
+<h2>The Risk Containment Protocol Is a Governance Document</h2>
+
+<p>The report deliberately steps away from the idea of a single kill switch. It would instead require each large frontier developer to write and maintain a Risk Containment Protocol, verified on an ongoing basis by an IVO. Read it as a governance checklist and it covers:</p>
+
+<ul>
+  <li><strong>Layered interventions</strong>: stopping points at the access, agent, compute and model levels. Revoking one agent's credentials should be possible without taking a whole model offline.</li>
+  <li><strong>Named owners</strong>: the specific person responsible for each intervention, and how outside parties such as cloud providers would cooperate in a crisis. A senior company official certifies the protocol is effective, which the report compares to CEO and CFO certification of public-company financials.</li>
+  <li><strong>Thresholds</strong>: which risk levels trigger which response, and who acts at each level.</li>
+  <li><strong>Tested failure modes</strong>: what happens if controls are quietly disabled, if someone triggers a shutdown without authority, if dashboards falsely report that a shutdown worked, or if a model has learned how the controls operate.</li>
+  <li><strong>Hardened controls</strong>: control and logging systems kept on infrastructure models can't reach, append-only logs, multi-person approval to weaken any control, and an automatic pause for high-risk workloads that lose contact with monitoring. The report floats 15 minutes as an example.</li>
+  <li><strong>Independent confirmation and restart</strong>: proof through a separate channel that a shutdown took effect, authenticated channels for state orders with drills at least quarterly, and defined evidence for when it is safe to restore operations.</li>
+</ul>
+
+<h2>What to Take Into Your Own Program</h2>
+
+<p>Most readers work at organizations that deploy AI rather than build frontier models, and these rules would not apply to them directly. The structure still carries over:</p>
+
+<ul>
+  <li><strong>Map your stop levels for each agent</strong>: credential revocation, tool and network cut-off, agent termination, and pulling a model or vendor integration. Then write down who can do each one.</li>
+  <li><strong>Make weakening a control harder than using it</strong>: one person should be able to stop an agent, but turning off monitoring or widening permissions should need a second approver and leave a log entry.</li>
+  <li><strong>Don't trust the dashboard alone</strong>: after a test stop, confirm it through a second source, such as provider logs or network data.</li>
+  <li><strong>Pause on lost oversight</strong>: if logging or monitoring for a high-autonomy workflow goes dark, the workflow should stop rather than carry on unwatched.</li>
+  <li><strong>List your vendor dependencies</strong>: identify which stop actions only your AI provider can take, and get the response commitment into the contract.</li>
+  <li><strong>Check your incident clocks</strong>: if developers move to 48 hours, their enterprise customers will likely be asked to escalate faster too. Make sure your own classification rules can keep up.</li>
+</ul>
+
+<p>On the exam, an incident response plan that has never been tested is not a reliable control. What this report asks for is what Domain 1 questions keep pointing back to: named authority, defined triggers, rehearsal and evidence that the response actually worked.</p>
+
+<div class="inline-cta reveal">
+  <p>Want to go deeper on how this domain is tested on the AAISM™ exam? The AI Security Management Prep App covers it across 307 practice questions, fully offline — free to download on Google Play.</p>
+  <a class="btn-primary" href="/apps/aaism/">Explore the App</a>
+</div>
+
+<h2>Related Reading</h2>
+<p>For the full exam breakdown, see the <a href="/blog/aaism-certification-study-guide/">AAISM™ Certification Study Guide</a>. On the incident the report keeps returning to, see <a href="/blog/openai-hugging-face-ai-agent-incident/">The AI That Hacked Another Company</a>. On California's earlier laws creating independent AI auditors, see <a href="/blog/third-party-ai-audit-assurance-laws/">Third-Party AI Audits Are Becoming Law</a>. On deciding whether an event counts as an incident at all, see <a href="/blog/openai-wiki-incident-classification/">Incident or Research Finding?</a> On controls that fail without anyone noticing, see <a href="/blog/anthropic-s-1-model-risk-board-oversight/">Anthropic's S-1: Model Risk Disclosure and Board Oversight</a>.</p>
+
+<div class="newsletter">
+  <p class="newsletter-title">Get each week's post by email</p>
+  <p class="newsletter-sub">One short email a week: the key takeaway from the latest post, with a link to read the full analysis. Unsubscribe anytime.</p>
+  <form class="newsletter-form" action="https://buttondown.com/api/emails/embed-subscribe/briefcasego" method="post" target="_blank">
+    <label class="nl-label" for="nl-email">Email address</label>
+    <input type="email" name="email" id="nl-email" placeholder="you@example.com" autocomplete="email" required>
+    <input type="hidden" name="embed" value="1">
+    <button type="submit" class="btn btn-primary">Subscribe</button>
+  </form>
+  <p class="newsletter-fine">Your email address is held by Buttondown, our newsletter provider. It is never sold or shared. You'll get a confirmation email first. <a href="/privacy/">Privacy policy</a>.</p>
+</div>
+
+<h2>Sources</h2>
+<p class="sources-list reveal">
+  California Government Operations Agency — <a href="https://www.govops.ca.gov/wp-content/uploads/sites/11/2026/11/FINAL_-AI-Safety-in-2026-and-Beyond-v2.pdf">AI Safety in 2026 and Beyond: Recommendations for Legislative Enhancements to California's AI Safety Laws (November 16, 2026)</a> (Recommendations for Legislation; Critical Safety Incident Reporting; Managing Severe AI Crises)
+</p>
+
+</div>
+
+<div class="divider"></div>
+
+<!-- FOOTER — copy exactly, do not edit -->
+<footer>
+  <div class="footer-links">
+    <a href="/">Home</a>
+    <a href="/apps/aaism/">AI Security Management Prep</a>
+    <a href="/blog/">Insights</a>
+    <a href="/about/">About</a>
+    <a href="/privacy/">Privacy</a>
+  </div>
+  <p>A <strong>BriefcaseGo</strong> product — Knowledge on the go, no briefcase required.</p>
+  <p class="footer-disclaimer">BriefcaseGo is an independent publisher of study and learning tools and is not affiliated with, sponsored by, or endorsed by ISACA or any certification body referenced on this site. AAISM™ is a trademark of ISACA. The proposals described are recommendations in a report to the Governor dated November 16, 2026. They are not law and may change substantially, or not be enacted, as the legislature takes them up.</p>
+  <p class="footer-copy">Copyright © 2026 BriefcaseGo</p>
+</footer>
+
+<!-- SCRIPT — copy exactly, do not edit. Handles the mobile nav toggle, the
+     .reveal scroll-in animation, and opening external source links in a
+     new tab (internal BriefcaseGo links stay same-tab). -->
+<script>
+  document.querySelectorAll('.nav-toggle').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var open = btn.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      document.querySelector('.nav-links').classList.toggle('open', open);
+    });
+  });
+
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting){
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(function(el){ observer.observe(el); });
+
+  document.querySelectorAll('.article-body a[href^="http"]').forEach(function(a){
+    if (a.hostname !== window.location.hostname) {
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+    }
+  });
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "12acd0f360f14e9c95101748b0fb8edc"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
