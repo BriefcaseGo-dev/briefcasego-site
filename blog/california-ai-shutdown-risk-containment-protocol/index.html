@@ -60,11 +60,11 @@
 
 <div class="article-body">
 
-<p>In September, Governor Newsom's Executive Order N-9-26 asked California's Government Operations Agency for legislative recommendations in four areas: safety standards, independent verification, incident reporting and emergency shutdown. The agency's answer, <a href="https://www.govops.ca.gov/wp-content/uploads/sites/11/2026/11/FINAL_-AI-Safety-in-2026-and-Beyond-v2.pdf">AI Safety in 2026 and Beyond</a>, is dated November 16. Most coverage has focused on the state's power to order a model shut down. For governance professionals, the more useful part is what the report would require developers to have in place before any order arrives.</p>
+<p>In September, Governor Newsom's Executive Order N-9-26 asked California's Government Operations Agency for legislative recommendations in four areas: safety standards, independent verification, incident reporting and emergency shutdown. The agency's answer, <a href="https://www.govops.ca.gov/wp-content/uploads/sites/11/2026/11/FINAL_-AI-Safety-in-2026-and-Beyond-v2.pdf">AI Safety in 2026 and Beyond</a>, is dated November 16. The headline proposal is a state power to order a model shut down. The sections governance professionals will get more from describe what developers would need in place before any such order arrives.</p>
 
 <h2>What the Report Proposes</h2>
 
-<p>These are recommendations to the legislature, which returns in December. None of them is law yet. The main proposals:</p>
+<p>None of this is law yet. The report goes to the legislature, which returns in December, and its main proposals are:</p>
 
 <ul>
   <li><strong>Emergency shutdown orders</strong>: if state officials have credible reason to believe a model poses an imminent threat of catastrophic harm or a major loss-of-control event, and the developer won't act, the state could order a shutdown. The order would take effect at once and stay in force while the developer challenges it in court. It should be the narrowest intervention that works, and it should be lifted once the danger passes.</li>
@@ -72,13 +72,13 @@
   <li><strong>Faster, broader incident reporting</strong>: the deadline for most critical safety incidents would drop from 15 days to 48 hours, with the 24-hour deadline for imminent risks kept. Loss of control and attempts to steal model weights would become reportable even if nobody is hurt, and the report proposes a statutory definition of loss of control plus a channel for near misses. It notes that OpenAI said the models in this summer's Hugging Face incident fell outside the scope of current law.</li>
 </ul>
 
-<p>The report also says verifiers' work should draw on national and international bodies, naming the UK AI Security Institute, and points out that most leading developers have already signed the EU's General-Purpose AI Code of Practice. California is presenting its proposals as building on commitments developers have already made elsewhere.</p>
+<p>The report wants verifiers to draw on national and international bodies, naming the UK AI Security Institute. It also notes that most leading developers have already signed the EU's General-Purpose AI Code of Practice, and says California's standards would build on commitments the industry has already made.</p>
 
-<div class="callout reveal"><strong>Why this matters for AAISM™:</strong> Incident response, continuity planning and clear accountability are Domain 1 topics. This report turns them into specific requirements. It also crosses into Domain 2, where thresholds for escalation are set, and into Domain 3, where the shutdown controls actually run.</div>
+<div class="callout reveal"><strong>Why this matters for AAISM™:</strong> Incident response, continuity planning and accountability are Domain 1 topics, and this report turns them into specific requirements. It crosses into Domain 2 where it sets escalation thresholds, and into Domain 3 for the shutdown controls themselves.</div>
 
 <h2>The Risk Containment Protocol Is a Governance Document</h2>
 
-<p>The report deliberately steps away from the idea of a single kill switch. It would instead require each large frontier developer to write and maintain a Risk Containment Protocol, verified on an ongoing basis by an IVO. Read it as a governance checklist and it covers:</p>
+<p>The report calls a single kill switch too simple a picture of what's needed. Each large frontier developer would instead write and maintain a Risk Containment Protocol, which an IVO verifies on an ongoing basis. As a governance checklist, it covers:</p>
 
 <ul>
   <li><strong>Layered interventions</strong>: stopping points at the access, agent, compute and model levels. Revoking one agent's credentials should be possible without taking a whole model offline.</li>
@@ -86,7 +86,7 @@
   <li><strong>Thresholds</strong>: which risk levels trigger which response, and who acts at each level.</li>
   <li><strong>Tested failure modes</strong>: what happens if controls are quietly disabled, if someone triggers a shutdown without authority, if dashboards falsely report that a shutdown worked, or if a model has learned how the controls operate.</li>
   <li><strong>Hardened controls</strong>: control and logging systems kept on infrastructure models can't reach, append-only logs, multi-person approval to weaken any control, and an automatic pause for high-risk workloads that lose contact with monitoring. The report floats 15 minutes as an example.</li>
-  <li><strong>Independent confirmation and restart</strong>: proof through a separate channel that a shutdown took effect, authenticated channels for state orders with drills at least quarterly, and defined evidence for when it is safe to restore operations.</li>
+  <li><strong>Independent confirmation and restart</strong>: proof through a separate channel that a shutdown took effect, authenticated channels for state orders with drills at least quarterly, and agreed evidence for deciding when it is safe to restart.</li>
 </ul>
 
 <h2>What to Take Into Your Own Program</h2>
@@ -102,7 +102,7 @@
   <li><strong>Check your incident clocks</strong>: if developers move to 48 hours, their enterprise customers will likely be asked to escalate faster too. Make sure your own classification rules can keep up.</li>
 </ul>
 
-<p>On the exam, an incident response plan that has never been tested is not a reliable control. What this report asks for is what Domain 1 questions keep pointing back to: named authority, defined triggers, rehearsal and evidence that the response actually worked.</p>
+<p>On the exam, an incident response plan nobody has tested is weak evidence of control. Domain 1 questions tend to come back to the same things this report asks of developers: named authority, defined triggers, rehearsal, and proof that the response worked.</p>
 
 <div class="inline-cta reveal">
   <p>Want to go deeper on how this domain is tested on the AAISM™ exam? The AI Security Management Prep App covers it across 307 practice questions, fully offline — free to download on Google Play.</p>
