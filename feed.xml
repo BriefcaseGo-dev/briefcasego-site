@@ -6,7 +6,15 @@
     <atom:link href="https://briefcasego.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Weekly AI governance, risk and security analysis for AAISM™ candidates.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 29 Nov 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>AI Attackers Got Faster: Is Your Risk Assessment Stale?</title>
+      <link>https://briefcasego.com/blog/ai-attack-capability-risk-assessment/</link>
+      <guid isPermaLink="true">https://briefcasego.com/blog/ai-attack-capability-risk-assessment/</guid>
+      <pubDate>Sun, 06 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Domain 2 — AI Risk Management</category>
+      <description>UK tests show AI models breaking into a hardened simulated network, and an autonomous agent spent two weeks probing Perplexity for cloud credentials. The Domain 2 lesson: reassess threat assumptions and accepted risks now.</description>
+    </item>
     <item>
       <title>California's AI Shutdown Plan: Who Can Pull the Plug?</title>
       <link>https://briefcasego.com/blog/california-ai-shutdown-risk-containment-protocol/</link>

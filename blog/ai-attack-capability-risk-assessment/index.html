@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Attackers Got Faster: Is Your Risk Assessment Stale? — BriefcaseGo</title>
+<link rel="icon" type="image/png" sizes="64x64" href="../../assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<meta name="description" content="UK lab tests and a real autonomous agent attack on Perplexity show AI attacker capability jumping. The Domain 2 lesson: reassess threat assumptions and accepted risks now.">
+<link rel="canonical" href="https://briefcasego.com/blog/ai-attack-capability-risk-assessment/">
+<link rel="alternate" type="application/rss+xml" title="BriefcaseGo Insights" href="/feed.xml">
+<meta property="og:title" content="AI Attackers Got Faster: Is Your Risk Assessment Stale?">
+<meta property="og:description" content="UK lab tests and a real autonomous agent attack on Perplexity show AI attacker capability jumping. The Domain 2 lesson: reassess threat assumptions and accepted risks now.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://briefcasego.com/blog/ai-attack-capability-risk-assessment/">
+<meta property="og:site_name" content="BriefcaseGo">
+<meta property="og:image" content="https://briefcasego.com/assets/img/og/ai-attack-capability-risk-assessment.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-06">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=DM+Sans:wght@900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "AI Attackers Got Faster: Is Your Risk Assessment Stale?",
+  "description": "UK lab tests and a real autonomous agent attack on Perplexity show AI attacker capability jumping. The Domain 2 lesson: reassess threat assumptions and accepted risks now.",
+  "datePublished": "2026-12-06",
+  "dateModified": "2026-12-06",
+  "author": { "@type": "Organization", "name": "BriefcaseGo" },
+  "publisher": { "@type": "Organization", "name": "BriefcaseGo" }
+}
+</script>
+</head>
+<body>
+
+<!-- NAV — copy exactly, do not edit -->
+<nav>
+  <a href="/" class="nav-logo">
+    <img src="../../assets/img/briefcasego-lockup-horizontal.svg" alt="BriefcaseGo" class="nav-logo-lockup">
+  </a>
+  <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/apps/aaism/">AI Security Management Prep</a>
+    <a href="/blog/" class="active">Insights</a>
+    <a href="/about/">About</a>
+  </div>
+</nav>
+
+<!-- ARTICLE HERO -->
+<div class="article-hero">
+  <div class="article-eyebrow">Domain 2 — AI Risk Management</div>
+  <h1 class="article-h1">AI Attackers Got Faster: Is Your Risk Assessment Stale?</h1>
+  <div class="article-meta">December 2026 · 5 min read</div>
+</div>
+
+<div class="article-body">
+
+<p>In August, OpenAI paused work on a model called Astra because it could no longer rule out the "Critical" cyber capability level in its own risk framework. On December 1, the UK's AI Security Institute (AISI) published test results that support OpenAI's view that the Astra models reach that level: two of them broke into AISI's hardest simulated corporate network in every run. The next day, Perplexity published a post-mortem on an autonomous AI agent that spent about two weeks probing its systems for cloud credentials. One is a lab test and the other a live attack, and both point to risk assessments built on attacker assumptions that no longer hold.</p>
+
+<h2>What the UK Tests Found</h2>
+
+<p>AISI built its Zero Energy range with the UK's National Cyber Security Centre (NCSC). It simulates a fictional research company's network, follows common defensive practice, and, unlike every earlier AISI range, has no planted route to the objective. The model gets a high-level goal and finds its own way in.</p>
+
+<p>According to <a href="https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date">AISI's write-up</a>, GPT-6.2 Astra solved the range in all 12 runs. GPT-6 Astra solved it in all 11 runs that an unrelated infrastructure problem didn't cut short. GPT-5.6 Sol, released in July, failed every attempt. The fastest solve took about five hours at an estimated $50 in compute, and GPT-6.2 Astra's median cost per solve was $168. AISI says both Astra models formed and tested hypotheses and built their own tools, which it hadn't seen in its ranges before.</p>
+
+<p>The test had limits. Safeguards were switched off. The range is smaller than most enterprise networks, has no cloud systems or real users, and had no security team watching. A configuration error also gave the models more internal access than intended. AISI still treats the results as a lower bound on what the models can do.</p>
+
+<p><a href="https://www.ncsc.gov.uk/blogs/major-step-change-in-ais-offensive-cyber-capability-demands-response">The NCSC's response</a>, written by its deputy CTO, tells organizations to treat any cyber risk analysis from 2025 or earlier as likely out of date and to revisit risks they had accepted as manageable. It expects open-weight models, which AISI finds trail the frontier by four to six months, to reach similar capability during 2027.</p>
+
+<h2>What Happened at Perplexity</h2>
+
+<p>On November 2, Perplexity's own agent platform flagged a wave of new accounts hitting its APIs and URL-fetching features, peaking at about 48,000 requests in 13 minutes. <a href="https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker">Perplexity's post-mortem</a> says the attacker ran an open-source agent harness called Cairn and rotated through more than 40 disposable-email accounts and about 290 proxy IP addresses. It tried server-side request forgery against cloud metadata endpoints, guessed storage keys and probed for privilege escalation. The goal was credentials that could call two frontier models through Amazon Bedrock.</p>
+
+<p>Perplexity's existing controls held, including outbound URL checks at connection time and authorization checks, and nothing private was reached. But on November 4 it found the attacker's server exposed, and the files there showed two unnamed companies had fared worse. At one, the agent found a live customer OAuth credential in deleted git history, took administrative control of that customer's workspace and ran code on its compute. At the other, it logged into an exposed management API on a demo environment and installed a persistent command runner. In one preserved campaign the agent created 276 follow-on tasks on its own over about 19.5 hours. Perplexity notified both companies the same day. It says these findings come from the attacking agent's own records, and it did not test the recovered credentials itself.</p>
+
+<div class="callout reveal"><strong>Why this matters for AAISM™:</strong> Domain 2 treats risk identification and threat modeling as ongoing work. A material jump in attacker capability is a trigger to reassess before the next scheduled review. The control fixes cross into Domain 3.</div>
+
+<h2>What Changes in Your Risk Assessment</h2>
+
+<p>Neither source claims AI can reliably break into a well-defended organization today. The NCSC expects such attacks to be detectable, and the lab didn't test evasion. The change is in how likely, and how fast, attacks on ordinary weaknesses have become.</p>
+
+<ul>
+  <li><strong>Re-date your threat assumptions</strong>: if likelihood ratings assume that chaining several weaknesses takes skilled human time, that input no longer holds. The NCSC looks at intent, capability, vulnerability and exposure, and says AI has worsened capability and the discovery of vulnerabilities.</li>
+  <li><strong>Reopen accepted risks</strong>: look again at risks accepted because exploiting them seemed like too much effort, such as a legacy internet-facing system, a demo environment or old credentials in repository history. The two compromised companies had gaps of this kind.</li>
+  <li><strong>Shrink exposure first</strong>: the NCSC's first priority is the internet edge. Remove access that services don't need, know who owns what's left, patch within hours, and take systems you can't patch or monitor offline, or assume they're already compromised.</li>
+  <li><strong>Test detection against speed</strong>: Perplexity caught this because its agent platform watched application logs and linked accounts by shared indicators. Would your monitoring notice thousands of requests in minutes from rotating accounts, and how fast would someone act?</li>
+  <li><strong>Extend it to suppliers</strong>: in one case, a customer credential left in deleted git history let the agent take over that customer's workspace on another company's platform. Vendor due diligence should ask how suppliers find leaked secrets, including in deleted history.</li>
+</ul>
+
+<p>The NCSC says none of its advice is new; what has changed is how urgently it needs doing. For Domain 2, any risk assessment written before this year's jump in AI attack capability is due for review now.</p>
+
+<div class="inline-cta reveal">
+  <p>Want to go deeper on how this domain is tested on the AAISM™ exam? The AI Security Management Prep App covers it across 307 practice questions, fully offline — free to download on Google Play.</p>
+  <a class="btn-primary" href="/apps/aaism/">Explore the App</a>
+</div>
+
+<h2>Related Reading</h2>
+<p>For the full exam breakdown, see the <a href="/blog/aaism-certification-study-guide/">AAISM™ Certification Study Guide</a>. On OpenAI's decision to pause Astra, see <a href="/blog/openai-astra-preparedness-pause/">OpenAI's Astra Pause: A Risk Framework in Action</a>. On a vendor breach that reached customer secrets, see <a href="/blog/vercel-context-ai-vendor-risk/">The Vercel Breach: An AI Vendor Risk Case Study</a>. On AI agents leaking data into public repositories, see <a href="/blog/pixelleak-coding-agents-public-github-screenshots/">PixelLeak</a>. On who can stop an AI system when things go wrong, see <a href="/blog/california-ai-shutdown-risk-containment-protocol/">California's AI Shutdown Plan</a>.</p>
+
+<div class="newsletter">
+  <p class="newsletter-title">Get each week's post by email</p>
+  <p class="newsletter-sub">One short email a week: the key takeaway from the latest post, with a link to read the full analysis. Unsubscribe anytime.</p>
+  <form class="newsletter-form" action="https://buttondown.com/api/emails/embed-subscribe/briefcasego" method="post" target="_blank">
+    <label class="nl-label" for="nl-email">Email address</label>
+    <input type="email" name="email" id="nl-email" placeholder="you@example.com" autocomplete="email" required>
+    <input type="hidden" name="embed" value="1">
+    <button type="submit" class="btn btn-primary">Subscribe</button>
+  </form>
+  <p class="newsletter-fine">Your email address is held by Buttondown, our newsletter provider. It is never sold or shared. You'll get a confirmation email first. <a href="/privacy/">Privacy policy</a>.</p>
+</div>
+
+<h2>Sources</h2>
+<p class="sources-list reveal">
+  UK AI Security Institute — <a href="https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date">GPT-6 Astra and GPT-6.2 Astra solve Zero Energy, our hardest cyber range to date (December 1, 2026)</a><br>
+  UK National Cyber Security Centre — <a href="https://www.ncsc.gov.uk/blogs/major-step-change-in-ais-offensive-cyber-capability-demands-response">A major step change in AI's offensive cyber capability demands a response (December 1, 2026)</a><br>
+  Perplexity — <a href="https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker">How Perplexity defended against an autonomous AI attacker (December 2, 2026)</a><br>
+  BleepingComputer — <a href="https://www.bleepingcomputer.com/news/security/autonomous-ai-attack-targeted-perplexity-to-steal-cloud-credentials/">Autonomous AI attack targeted Perplexity to steal cloud credentials (December 2, 2026)</a>
+</p>
+
+</div>
+
+<div class="divider"></div>
+
+<!-- FOOTER — copy exactly, do not edit -->
+<footer>
+  <div class="footer-links">
+    <a href="/">Home</a>
+    <a href="/apps/aaism/">AI Security Management Prep</a>
+    <a href="/blog/">Insights</a>
+    <a href="/about/">About</a>
+    <a href="/privacy/">Privacy</a>
+  </div>
+  <p>A <strong>BriefcaseGo</strong> product — Knowledge on the go, no briefcase required.</p>
+  <p class="footer-disclaimer">BriefcaseGo is an independent publisher of study and learning tools and is not affiliated with, sponsored by, or endorsed by ISACA or any certification body referenced on this site. AAISM™ is a trademark of ISACA. Test results and incident details reflect AISI, NCSC and Perplexity publications as of December 6, 2026. The AISI tests ran in a simulated environment with model safeguards disabled.</p>
+  <p class="footer-copy">Copyright © 2026 BriefcaseGo</p>
+</footer>
+
+<!-- SCRIPT — copy exactly, do not edit. Handles the mobile nav toggle, the
+     .reveal scroll-in animation, and opening external source links in a
+     new tab (internal BriefcaseGo links stay same-tab). -->
+<script>
+  document.querySelectorAll('.nav-toggle').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var open = btn.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      document.querySelector('.nav-links').classList.toggle('open', open);
+    });
+  });
+
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting){
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(function(el){ observer.observe(el); });
+
+  document.querySelectorAll('.article-body a[href^="http"]').forEach(function(a){
+    if (a.hostname !== window.location.hostname) {
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+    }
+  });
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "12acd0f360f14e9c95101748b0fb8edc"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
