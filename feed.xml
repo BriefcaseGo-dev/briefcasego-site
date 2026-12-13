@@ -6,7 +6,15 @@
     <atom:link href="https://briefcasego.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Weekly AI governance, risk and security analysis for AAISM™ candidates.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 06 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>PostHog's Breach: When an AI Feature Becomes the Way In</title>
+      <link>https://briefcasego.com/blog/posthog-mcp-server-breach-ai-keys/</link>
+      <guid isPermaLink="true">https://briefcasego.com/blog/posthog-mcp-server-breach-ai-keys/</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 +0000</pubDate>
+      <category>IT Audit &amp; Risk</category>
+      <description>An attacker used PostHog's MCP server and a deprecated endpoint to take 329 AI provider keys. The ISO 27001 and SOC 2 controls it maps to, and what to ask your own AI-connected vendors.</description>
+    </item>
     <item>
       <title>AI Attackers Got Faster: Is Your Risk Assessment Stale?</title>
       <link>https://briefcasego.com/blog/ai-attack-capability-risk-assessment/</link>
