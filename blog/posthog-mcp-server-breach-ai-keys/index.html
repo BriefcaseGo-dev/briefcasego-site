@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PostHog's Breach: When an AI Feature Becomes the Way In — BriefcaseGo</title>
+<link rel="icon" type="image/png" sizes="64x64" href="../../assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<meta name="description" content="An attacker got into PostHog through its MCP server and took 329 AI provider keys. What the breach shows about vendor risk, stale endpoints and least privilege.">
+<link rel="canonical" href="https://briefcasego.com/blog/posthog-mcp-server-breach-ai-keys/">
+<link rel="alternate" type="application/rss+xml" title="BriefcaseGo Insights" href="/feed.xml">
+<meta property="og:title" content="PostHog's Breach: When an AI Feature Becomes the Way In">
+<meta property="og:description" content="An attacker got into PostHog through its MCP server and took 329 AI provider keys. What the breach shows about vendor risk, stale endpoints and least privilege.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://briefcasego.com/blog/posthog-mcp-server-breach-ai-keys/">
+<meta property="og:site_name" content="BriefcaseGo">
+<meta property="og:image" content="https://briefcasego.com/assets/img/og/posthog-mcp-server-breach-ai-keys.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-13">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=DM+Sans:wght@900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "PostHog's Breach: When an AI Feature Becomes the Way In",
+  "description": "An attacker got into PostHog through its MCP server and took 329 AI provider keys. What the breach shows about vendor risk, stale endpoints and least privilege.",
+  "datePublished": "2026-12-13",
+  "dateModified": "2026-12-13",
+  "author": { "@type": "Organization", "name": "BriefcaseGo" },
+  "publisher": { "@type": "Organization", "name": "BriefcaseGo" }
+}
+</script>
+</head>
+<body>
+
+<!-- NAV — copy exactly, do not edit -->
+<nav>
+  <a href="/" class="nav-logo">
+    <img src="../../assets/img/briefcasego-lockup-horizontal.svg" alt="BriefcaseGo" class="nav-logo-lockup">
+  </a>
+  <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/apps/aaism/">AI Security Management Prep</a>
+    <a href="/blog/" class="active">Insights</a>
+    <a href="/about/">About</a>
+  </div>
+</nav>
+
+<!-- ARTICLE HERO -->
+<div class="article-hero">
+  <div class="article-eyebrow">IT Audit &amp; Risk</div>
+  <h1 class="article-h1">PostHog's Breach: When an AI Feature Becomes the Way In</h1>
+  <div class="article-meta">December 13, 2026 · 5 min read</div>
+</div>
+
+<div class="article-body">
+
+<p>On December 11, the product analytics company PostHog published <a href="https://posthog.com/blog/posthog-attack-dec-2026">its account of an attack</a> that ran from December 6 to December 8. The attacker got in through PostHog's MCP server, which lets AI assistants work with PostHog data, and was mainly after AI provider keys, by PostHog's reading. PostHog says 329 of those keys were taken. Every weakness in the chain maps to a control IT auditors already test, which makes this a practical case for anyone who audits a SaaS vendor's AI features or relies on them.</p>
+
+<h2>What Happened</h2>
+<p>A bug in the MCP server let the attacker send requests to internal services. The attacker used it to read internal metrics and logs, then to reach a deprecated internal endpoint that still had a SQL injection flaw. Through that endpoint the attacker ran 32 queries against PostHog's US database and gained elevated account access, then raised that access further by exploiting a flaw in validation logic. With it, the attacker queried PostHog's internal project and reached a data warehouse server, where 14 days of query logs and internal AI traces were searched for secrets.</p>
+<p>The keys were there because customers had sent them. Some pasted keys into the setup wizard or into SQL queries. Others sent LLM traces that contained their own users' keys, and PostHog stores the full prompt and response text for its AI observability product. PostHog's own AI features also copied traces into its internal project, so anything sensitive in a trace existed in two places. Google keys made up 250 of the 329. PostHog says the attacker also viewed the names and email addresses of 321 customers, and that it has no evidence of analytics events or session recordings being downloaded.</p>
+<p>An AI-driven log investigation tool alerted PostHog to the attack. Over December 8, PostHog closed the deprecated endpoint, cut the MCP server off from internal systems, blocked the warehouse servers from the internet, signed every user out, and revoked connected app tokens. It worked with the AI providers to revoke the exposed keys and contacted affected customers directly, including 760 people whose projects had sent an exposed key and 2,365 owners and admins who have to replace keys saved in AI observability settings themselves. PostHog says its logs don't show everything the attacker did, so where it couldn't rule out access, it treated the data as exposed.</p>
+
+<div class="callout reveal"><strong>Where this crosses into AI governance:</strong> This is an IT audit case, but it overlaps with Domain 2 of ISACA's published AAISM™ exam outline (AI Risk Management). The way in was an AI integration and the prize was AI credentials, so a third-party AI risk assessment has to cover what a vendor's AI features can reach as well as the core product.</div>
+
+<h2>The Control Failures, Mapped</h2>
+<p>References are to ISO/IEC 27001:2022 Annex A. SOC 2 users will find the same ground in the logical access and system operations criteria (CC6 and CC7).</p>
+<ul>
+  <li><strong>Decommissioning (5.9, 8.32)</strong>: a deprecated endpoint was still reachable and still had an injection flaw. Labeling an asset deprecated in the inventory doesn't help if nobody checks that it was actually removed.</li>
+  <li><strong>Network segregation (8.20, 8.22)</strong>: the MCP server could send requests straight to internal services. PostHog is moving to deny internal traffic by default, so each service connects only to the systems it needs.</li>
+  <li><strong>Least privilege (8.2, 8.3)</strong>: the compromised service could read every table in the database. PostHog plans to give each internal service its own credential, limited to the tables it uses.</li>
+  <li><strong>Logging (8.15)</strong>: some services and traffic types had no logs, so PostHog couldn't rule exposure out and had to assume it. It says it's adding them despite the cost.</li>
+  <li><strong>Data leakage (8.12)</strong>: plaintext secrets sat in traces and query logs. PostHog now redacts LLM traces and scrubs query logs, and it plans to strip keys and passwords from AI events before they are stored.</li>
+</ul>
+
+<h2>What to Do If You Use AI-Connected SaaS</h2>
+<p>Many of the stolen keys reached PostHog because customers or their users sent them, so the customer side matters here too.</p>
+<ul>
+  <li><strong>Treat telemetry as a data flow</strong>: prompts and traces sent to an analytics or observability vendor belong in your data classification. If your LLM traces can carry user secrets, redact them before they leave your environment.</li>
+  <li><strong>Ask what the AI features can reach</strong>: in vendor due diligence (ISO 5.19 and 5.22, or CC9.2 for SOC 2), ask whether MCP servers and AI assistants run under the same network and data restrictions as the rest of the product, and whether the vendor's own AI features copy customer data internally.</li>
+  <li><strong>Check the SOC 2 scope</strong>: confirm the vendor's AI integrations are inside the system description. A report on the core platform may not cover a connector added later.</li>
+  <li><strong>Keep a key replacement runbook</strong>: know where every AI provider key lives and who can replace it the same day. Keys saved in PostHog's observability settings were outside what PostHog could revoke, and customers had to replace them on their own.</li>
+  <li><strong>Remove access you don't use</strong>: PostHog's advice to every customer was to delete unused API keys and remove members and connected services that are no longer needed. In audit terms that's a periodic access review, and it belongs on every SaaS tool that holds your data.</li>
+</ul>
+
+<div class="inline-cta reveal">
+  <p>Seeing AI show up in your audit and risk scope? If you hold a CISM or CISSP, AAISM™ is the next step. The AI Security Management Prep App covers it across 307 practice questions, fully offline — free to download on Google Play.</p>
+  <a class="btn-primary" href="/apps/aaism/">Explore the App</a>
+</div>
+
+<h2>Related Reading</h2>
+<p>For the full exam breakdown, see the <a href="/blog/aaism-certification-study-guide/">AAISM™ Certification Study Guide</a>. For another vendor breach that hinged on what an AI tool could reach, see <a href="/blog/vercel-context-ai-vendor-risk/">The Vercel Breach: An AI Vendor Risk Case Study for AAISM™</a>. On the limits of a vendor's security claims, see <a href="/blog/near-ai-sglang-breach-confidential-computing/">NEAR AI's Breach: What Confidential Computing Doesn't Cover</a>. On secrets hygiene against faster attackers, see <a href="/blog/ai-attack-capability-risk-assessment/">AI Attackers Got Faster: Is Your Risk Assessment Stale?</a> For where AI is headed in SOC 2 itself, see <a href="/blog/proposed-2027-soc-2-trust-services-criteria/">Proposed 2027 SOC 2 Criteria: What Changes, Where AI Fits</a>.</p>
+
+<div class="newsletter">
+  <p class="newsletter-title">Get each week's post by email</p>
+  <p class="newsletter-sub">One short email a week: the key takeaway from the latest post, with a link to read the full analysis. Unsubscribe anytime.</p>
+  <form class="newsletter-form" action="https://buttondown.com/api/emails/embed-subscribe/briefcasego" method="post" target="_blank">
+    <label class="nl-label" for="nl-email">Email address</label>
+    <input type="email" name="email" id="nl-email" placeholder="you@example.com" autocomplete="email" required>
+    <input type="hidden" name="embed" value="1">
+    <button type="submit" class="btn btn-primary">Subscribe</button>
+  </form>
+  <p class="newsletter-fine">Your email address is held by Buttondown, our newsletter provider. It is never sold or shared. You'll get a confirmation email first. <a href="/privacy/">Privacy policy</a>.</p>
+</div>
+
+<h2>Sources</h2>
+<p class="sources-list reveal">
+  PostHog — <a href="https://posthog.com/blog/posthog-attack-dec-2026">PostHog got attacked: what we're doing about it (December 11, 2026)</a><br>
+  ISO — <a href="https://www.iso.org/standard/27001">ISO/IEC 27001:2022 Information security management systems</a><br>
+  AICPA &amp; CIMA — <a href="https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022">2017 Trust Services Criteria (with revised points of focus, 2022)</a>
+</p>
+
+</div>
+
+<div class="divider"></div>
+
+<!-- FOOTER — copy exactly, do not edit -->
+<footer>
+  <div class="footer-links">
+    <a href="/">Home</a>
+    <a href="/apps/aaism/">AI Security Management Prep</a>
+    <a href="/blog/">Insights</a>
+    <a href="/about/">About</a>
+    <a href="/privacy/">Privacy</a>
+  </div>
+  <p>A <strong>BriefcaseGo</strong> product — Knowledge on the go, no briefcase required.</p>
+  <p class="footer-disclaimer">BriefcaseGo is an independent publisher of study and learning tools and is not affiliated with, sponsored by, or endorsed by ISACA or any certification body referenced on this site. AAISM™ is a trademark of ISACA. Incident details reflect PostHog's own disclosure as of December 13, 2026 and may have changed. This post is general information, not audit or legal advice.</p>
+  <p class="footer-copy">Copyright © 2026 BriefcaseGo</p>
+</footer>
+
+<!-- SCRIPT — copy exactly, do not edit. Handles the mobile nav toggle, the
+     .reveal scroll-in animation, and opening external source links in a
+     new tab (internal BriefcaseGo links stay same-tab). -->
+<script>
+  document.querySelectorAll('.nav-toggle').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var open = btn.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      document.querySelector('.nav-links').classList.toggle('open', open);
+    });
+  });
+
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting){
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(function(el){ observer.observe(el); });
+
+  document.querySelectorAll('.article-body a[href^="http"]').forEach(function(a){
+    if (a.hostname !== window.location.hostname) {
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+    }
+  });
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "12acd0f360f14e9c95101748b0fb8edc"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
