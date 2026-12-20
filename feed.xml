@@ -6,7 +6,15 @@
     <atom:link href="https://briefcasego.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Weekly AI governance, risk and security analysis for AAISM™ candidates.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 13 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>NemesIIS: Why a Patched IIS Server Can Still Be Compromised</title>
+      <link>https://briefcasego.com/blog/nemesiis-iis-aspnet-patch-eviction/</link>
+      <guid isPermaLink="true">https://briefcasego.com/blog/nemesiis-iis-aspnet-patch-eviction/</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Domain 3 — AI Technologies &amp; Controls</category>
+      <description>A critical ASP.NET flaw patched on December 8 was exploited the next day and spread by a worm. The Domain 3 lesson: verify the reboot, evict intruders and rotate machine keys.</description>
+    </item>
     <item>
       <title>PostHog's Breach: When an AI Feature Becomes the Way In</title>
       <link>https://briefcasego.com/blog/posthog-mcp-server-breach-ai-keys/</link>

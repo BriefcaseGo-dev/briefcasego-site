@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NemesIIS: Why a Patched IIS Server Can Still Be Compromised — BriefcaseGo</title>
+<link rel="icon" type="image/png" sizes="64x64" href="../../assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<meta name="description" content="A critical ASP.NET flaw patched on December 8 was exploited the next day. The Domain 3 lesson: verify the reboot, evict intruders and rotate machine keys.">
+<link rel="canonical" href="https://briefcasego.com/blog/nemesiis-iis-aspnet-patch-eviction/">
+<link rel="alternate" type="application/rss+xml" title="BriefcaseGo Insights" href="/feed.xml">
+<meta property="og:title" content="NemesIIS: Why a Patched IIS Server Can Still Be Compromised">
+<meta property="og:description" content="A critical ASP.NET flaw patched on December 8 was exploited the next day. The Domain 3 lesson: verify the reboot, evict intruders and rotate machine keys.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://briefcasego.com/blog/nemesiis-iis-aspnet-patch-eviction/">
+<meta property="og:site_name" content="BriefcaseGo">
+<meta property="og:image" content="https://briefcasego.com/assets/img/og/nemesiis-iis-aspnet-patch-eviction.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-20">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=DM+Sans:wght@900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "NemesIIS: Why a Patched IIS Server Can Still Be Compromised",
+  "description": "A critical ASP.NET flaw patched on December 8 was exploited the next day. The Domain 3 lesson: verify the reboot, evict intruders and rotate machine keys.",
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-20",
+  "author": { "@type": "Organization", "name": "BriefcaseGo" },
+  "publisher": { "@type": "Organization", "name": "BriefcaseGo" }
+}
+</script>
+</head>
+<body>
+
+<!-- NAV — copy exactly, do not edit -->
+<nav>
+  <a href="/" class="nav-logo">
+    <img src="../../assets/img/briefcasego-lockup-horizontal.svg" alt="BriefcaseGo" class="nav-logo-lockup">
+  </a>
+  <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/apps/aaism/">AI Security Management Prep</a>
+    <a href="/blog/" class="active">Insights</a>
+    <a href="/about/">About</a>
+  </div>
+</nav>
+
+<!-- ARTICLE HERO -->
+<div class="article-hero">
+  <div class="article-eyebrow">Domain 3 — AI Technologies &amp; Controls</div>
+  <h1 class="article-h1">NemesIIS: Why a Patched IIS Server Can Still Be Compromised</h1>
+  <div class="article-meta">December 20, 2026 · 5 min read</div>
+</div>
+
+<div class="article-body">
+
+<p>Microsoft released a fix on December 8 for a critical ASP.NET vulnerability called NemesIIS (CVE-2026-142748). Huntress observed exploitation the next day. By December 15, it counted at least 3,722 impacted servers across about 3,354 organizations. Microsoft said attackers used an agentic offensive framework called ARTEX in many attacks, and later reported a self-propagating worm. Patching closes the way in but does not remove an attacker already on the server.</p>
+
+<h2>What the flaw exposes</h2>
+<p>NemesIIS is a pre-authentication remote code execution flaw in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated request can make the server run attacker-supplied code with the permissions of the application pool. Microsoft rates it 9.8 out of 10 and says .NET 5 and later, and .NET Core, are not affected. The bug sits in the platform, so it can affect any hosted application or framework that uses the compilation pipeline, not only custom ASP.NET sites. Microsoft's guidance points to servers running Exchange, SharePoint and third-party applications built on ASP.NET.</p>
+<p>Searchlight Cyber, which found the flaw with help from OpenAI's Daybreak models, says it is logic-based, does not rely on memory corruption or a non-default setup, and can be triggered with one HTTP request. Microsoft shipped the fix in its December 8 security updates. A second, separate IIS flaw (CVE-2026-105519) got an out-of-band patch on December 10, and both fixes require a server restart. CISA added NemesIIS to its Known Exploited Vulnerabilities catalog on December 9 with a December 12 federal remediation deadline, and the entry notes known ransomware campaign use.</p>
+<p>The post-exploitation activity is the control problem. In many of the attacks, Microsoft's threat intelligence observed ARTEX, an agentic framework that chains scanning, exploitation and post-breach activity and adapts when an attempt fails. Microsoft also reported a worm called NemesIIS Autohunt that spreads from compromised servers to other internet-facing IIS systems, creates SYSTEM scheduled tasks and tries to exclude its files from Microsoft Defender. Huntress said attackers went beyond the initial exploit on nearly a third of the affected servers it reviewed, deploying payloads, setting up persistence or running commands by hand. It also saw ransomware deployed on some Windows Server 2012 R2 hosts returned to service.</p>
+
+<div class="callout reveal"><strong>Why this matters for AAISM™:</strong> Domain 3 covers the technical controls that protect systems and the AI services that depend on them: vulnerability management, configuration and incident response. NemesIIS shows why a clean vulnerability scan result is not the same as assurance. Patching addresses the exposure; eviction and key rotation address the compromise. The case also crosses into Domain 2 risk management, where exposure and attacker capability feed likelihood.</div>
+
+<h2>What the response requires</h2>
+<p>A server can be patched and still carry a web shell, a hidden admin account or stolen machine keys. It can also be unpatched, cleaned and re-exploited within minutes if it is returned to the internet before the fix is applied and the server restarted.</p>
+<ul>
+  <li><strong>Find every exposed server</strong>: Look beyond the website you remember. Exchange, SharePoint, RD Web Access, WSUS, Citrix portals and older internal apps can sit on ASP.NET. Check HTTP and HTTPS, servers with IIS installed but no active site, and .NET Framework versions. .NET 5 and later and .NET Core are out of scope.</li>
+  <li><strong>Patch, reboot and verify</strong>: Install the December 8 .NET Framework update, plus the December 10 out-of-band update for CVE-2026-105519 if affected. A patch tool that reports "installed" while a restart is pending does not close the hole. Restarting IIS or recycling an application pool is not enough; verify the installed build and reboot status. Windows Server 2012 and 2012 R2 are past their final Extended Security Updates, so isolate them and plan a migration.</li>
+  <li><strong>Treat any exposed unpatched server as compromised</strong>: Huntress saw unpatched servers re-exploited within 5 to 15 minutes of coming back online. If a server was reachable without the patch, assume it was compromised. Look for web shells in the webroot, unexpected accounts, new scheduled tasks, unusual IIS modules, and <code>w3wp.exe</code> spawning <code>vbc.exe</code>, <code>cmd.exe</code> or discovery commands such as <code>whoami</code>.</li>
+  <li><strong>Evict before you reconnect</strong>: Isolate the host before rebooting so evidence survives and malware cannot call back. Preserve IIS logs and temporary files. Rotate application and service credentials. Regenerate ASP.NET machine keys, because stolen keys can keep authentication cookies and ViewState forgeable after the patch is applied. If you find more than basic reconnaissance, rebuild from a known-good backup rather than cleaning in place.</li>
+  <li><strong>Watch request patterns, not error codes</strong>: No single log source catches every variant. Microsoft points to IIS, WAF and proxy logs for abnormal path constructs and traversal sequences, paired with endpoint telemetry for the compiler and child-process chain. Huntress notes that HTTP 200, 404 and 500 responses are not reliable signs of success.</li>
+</ul>
+
+<p>None of this makes NemesIIS an AI vulnerability. The flaw is in ordinary web infrastructure, and the controls are standard. The tempo is different: Microsoft says agentic tooling combines scanning, exploitation and post-breach work into fast, repeatable workflows, and the worm removed the need for an operator. Huntress says attackers are already returning to servers that were patched but never fully cleaned. A patch closes the vulnerability; it does not close the incident unless someone verifies the server is clean and the keys are new.</p>
+
+<div class="inline-cta reveal">
+  <p>Want to go deeper on how this domain is tested on the AAISM™ exam? The AI Security Management Prep App covers it across 450 quiz questions and a separate 270-question practice-exam pool, fully offline — free to download on Google Play.</p>
+  <a class="btn-primary" href="/apps/aaism/">Explore the App</a>
+</div>
+
+<h2>Related Reading</h2>
+<p>For the full exam breakdown, see the <a href="/blog/aaism-certification-study-guide/">AAISM™ Certification Study Guide</a>. On how faster AI-enabled attacks change threat assumptions, see <a href="/blog/ai-attack-capability-risk-assessment/">AI Attackers Got Faster: Is Your Risk Assessment Stale?</a>. For a breach where an AI connector was the entry point, see <a href="/blog/posthog-mcp-server-breach-ai-keys/">PostHog's Breach: When an AI Feature Becomes the Way In</a>.</p>
+
+<div class="newsletter">
+  <p class="newsletter-title">Get each week's post by email</p>
+  <p class="newsletter-sub">One short email a week: the key takeaway from the latest post, with a link to read the full analysis. Unsubscribe anytime.</p>
+  <form class="newsletter-form" action="https://buttondown.com/api/emails/embed-subscribe/briefcasego" method="post" target="_blank">
+    <label class="nl-label" for="nl-email">Email address</label>
+    <input type="email" name="email" id="nl-email" placeholder="you@example.com" autocomplete="email" required>
+    <input type="hidden" name="embed" value="1">
+    <button type="submit" class="btn btn-primary">Subscribe</button>
+  </form>
+  <p class="newsletter-fine">Your email address is held by Buttondown, our newsletter provider. It is never sold or shared. You'll get a confirmation email first. <a href="/privacy/">Privacy policy</a>.</p>
+</div>
+
+<h2>Sources</h2>
+<p class="sources-list reveal">
+  Microsoft Security Update Guide — <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748">CVE-2026-142748, .NET Framework Remote Code Execution Vulnerability (December 8, 2026)</a><br>
+  Microsoft Security Blog — <a href="https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/">Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance (December 11, updated December 15, 2026)</a><br>
+  Huntress — <a href="https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet">Exploitation of NemesIIS (CVE-2026-142748) Targets IIS Servers Running ASP.NET (December 9, updated December 15, 2026)</a><br>
+  Microsoft Security Update Guide — <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519">CVE-2026-105519, Microsoft Internet Information Services Remote Code Execution Vulnerability (December 10, 2026)</a><br>
+  CISA — <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">Known Exploited Vulnerabilities Catalog</a><br>
+  Searchlight Cyber — <a href="https://www.slcyber.io/research/nemesiis">NemesIIS: Pre-Authentication Remote Code Execution in Microsoft IIS and ASP.NET Framework (December 8, 2026)</a>
+</p>
+
+</div>
+
+<div class="divider"></div>
+
+<!-- FOOTER — copy exactly, do not edit -->
+<footer>
+  <div class="footer-links">
+    <a href="/">Home</a>
+    <a href="/apps/aaism/">AI Security Management Prep</a>
+    <a href="/blog/">Insights</a>
+    <a href="/about/">About</a>
+    <a href="/privacy/">Privacy</a>
+  </div>
+  <p>A <strong>BriefcaseGo</strong> product — Knowledge on the go, no briefcase required.</p>
+  <p class="footer-disclaimer">BriefcaseGo is an independent publisher of study and learning tools and is not affiliated with, sponsored by, or endorsed by ISACA or any certification body referenced on this site. AAISM™ is a trademark of ISACA. Incident details and remediation guidance reflect Microsoft, Huntress, CISA and Searchlight Cyber publications as of December 20, 2026 and may have changed. This post is general information, not audit or legal advice.</p>
+  <p class="footer-copy">Copyright © 2026 BriefcaseGo</p>
+</footer>
+
+<!-- SCRIPT — copy exactly, do not edit. Handles the mobile nav toggle, the
+     .reveal scroll-in animation, and opening external source links in a
+     new tab (internal BriefcaseGo links stay same-tab). -->
+<script>
+  document.querySelectorAll('.nav-toggle').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var open = btn.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      document.querySelector('.nav-links').classList.toggle('open', open);
+    });
+  });
+
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting){
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(function(el){ observer.observe(el); });
+
+  document.querySelectorAll('.article-body a[href^="http"]').forEach(function(a){
+    if (a.hostname !== window.location.hostname) {
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+    }
+  });
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "12acd0f360f14e9c95101748b0fb8edc"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
