@@ -1,0 +1,28 @@
+name: Security check
+
+# Runs the pre-publish security checks on every push and pull request.
+# It does not gate the Pages deploy (Pages builds from main on its own);
+# a failure shows as a red X on the commit and GitHub emails the pusher.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Pinned to the full commit SHA of actions/checkout v7.0.1.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0            # commit-email check needs history back to BASELINE
+          persist-credentials: false
+
+      - name: Regression tests
+        run: python3 -m unittest discover -s .github/scripts -v
+
+      - name: Security check
+        run: python3 .github/scripts/security_check.py
