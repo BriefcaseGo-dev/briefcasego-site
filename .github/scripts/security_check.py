@@ -20,10 +20,10 @@ import re
 import subprocess
 import sys
 
-# Last commit authored with a personal email, before the repo switched to the
-# GitHub noreply address. Only commits after it are checked. If history is
-# ever rewritten, update this SHA (or set it to "" to check every commit).
-BASELINE = "96716a2"
+# Empty means every commit in history is checked. The full history was
+# rewritten on 2026-12-23 to use the GitHub noreply address throughout, so no
+# baseline exemption is needed.
+BASELINE = ""
 
 NOREPLY = re.compile(r"@users\.noreply\.github\.com$")
 # GitHub's own web-UI merges are committed as noreply@github.com.
