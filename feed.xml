@@ -6,7 +6,15 @@
     <atom:link href="https://briefcasego.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Weekly AI governance, risk and security analysis for AAISM™ candidates.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 20 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Who's Responsible for AI Agents? UK and US Say You Are</title>
+      <link>https://briefcasego.com/blog/ai-agent-accountability-fca-doj-uk-us/</link>
+      <guid isPermaLink="true">https://briefcasego.com/blog/ai-agent-accountability-fca-doj-uk-us/</guid>
+      <pubDate>Sun, 27 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Domain 1 — AI Governance &amp; Program Management</category>
+      <description>The FCA and the US DOJ both say responsibility for AI agents stays with the firm and its senior managers. The Domain 1 lesson on authority, records and testing.</description>
+    </item>
     <item>
       <title>NemesIIS: Why a Patched IIS Server Can Still Be Compromised</title>
       <link>https://briefcasego.com/blog/nemesiis-iis-aspnet-patch-eviction/</link>
